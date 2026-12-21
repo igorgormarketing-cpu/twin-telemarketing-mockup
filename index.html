@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TWIN PROJECT | עמדת נציג ותיאום פגישות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0b1224;
+      --bg-darker: #060a16;
+      --glass: rgba(19, 27, 54, 0.82);
+      --border: rgba(99, 102, 241, 0.28);
+      --border-soft: rgba(148, 163, 184, 0.2);
+      --text-main: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --twin-blue: #2563eb;
+      --twin-sky: #38bdf8;
+      --twin-purple: #8b5cf6;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.2) 0%, transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.1) 0%, transparent 40%),
+        linear-gradient(180deg, #0b1224 0%, #060a16 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 64px;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: rgba(6, 10, 22, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.38);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(139, 92, 246, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      overflow: hidden;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.3);
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--twin-purple), var(--twin-blue));
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .brand-sub a {
+      color: var(--twin-sky);
+      text-decoration: none;
+    }
+
+    .status-pill {
+      background: rgba(37, 99, 235, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--twin-sky);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .status-pill.locked {
+      background: var(--emerald);
+      border-color: var(--emerald-bright);
+      color: #052e16;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 26px auto 0;
+      padding: 0 16px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      background: linear-gradient(135deg, var(--twin-blue), var(--twin-purple));
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    .script-card {
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      background: linear-gradient(160deg, rgba(24, 38, 78, 0.9) 0%, rgba(13, 20, 44, 0.94) 100%);
+    }
+
+    .script-quote {
+      background: rgba(6, 10, 22, 0.72);
+      border-right: 4px solid var(--twin-sky);
+      padding: 18px 20px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #f1f5f9;
+    }
+
+    .script-quote strong {
+      color: var(--amber);
+    }
+
+    .advantages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .adv-box {
+      background: rgba(6, 10, 22, 0.56);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      color: var(--text-body);
+    }
+
+    .adv-box b {
+      display: block;
+      color: var(--twin-sky);
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--twin-sky);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: rgba(6, 10, 22, 0.78);
+      color: #fff;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder { color: #64748b; }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--twin-sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+    }
+
+    .field input:disabled,
+    .field select:disabled,
+    .field textarea:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .services-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .service-block {
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 18px;
+      background: rgba(6, 10, 22, 0.56);
+    }
+
+    .service-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .service-name {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .service-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ddd6fe;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.38);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .read-prompt {
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .read-prompt span {
+      color: var(--amber);
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    .group-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      margin-top: 10px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .chip-btn {
+      border: 1.5px solid rgba(148, 163, 184, 0.32);
+      background: rgba(19, 27, 54, 0.85);
+      color: #e2e8f0;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .chip-btn:hover:not(:disabled) {
+      border-color: var(--twin-sky);
+      background: rgba(37, 99, 235, 0.22);
+      color: #fff;
+    }
+
+    .chip-btn.active {
+      background: linear-gradient(135deg, var(--twin-sky), var(--twin-blue));
+      border-color: var(--twin-sky);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    .chip-btn.single.active {
+      background: linear-gradient(135deg, var(--amber), #d97706);
+      border-color: var(--amber);
+      color: #060a16;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.32);
+    }
+
+    .chip-btn:disabled {
+      opacity: 0.68;
+      cursor: not-allowed;
+    }
+
+    .submit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald-bright), var(--emerald));
+      color: #052e16;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
+      transition: transform 0.12s, filter 0.15s;
+    }
+
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: rgba(148, 163, 184, 0.18);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: rgba(148, 163, 184, 0.28); }
+
+    .signed-box {
+      display: none;
+      border: 2px solid var(--emerald);
+      background: rgba(6, 40, 30, 0.86);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 12px 36px rgba(16, 185, 129, 0.2);
+    }
+
+    .signed-box.visible { display: block; animation: fadeIn 0.25s ease; }
+
+    .signed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1.5px dashed rgba(52, 211, 153, 0.45);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .signed-badge {
+      background: var(--emerald-bright);
+      color: #052e16;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    .signed-content {
+      background: rgba(6, 10, 22, 0.85);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 12px;
+      padding: 20px;
+      white-space: pre-wrap;
+      font-size: 0.96rem;
+      color: #f8fafc;
+      line-height: 1.75;
+    }
+
+    .signed-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .footer {
+      max-width: 1120px;
+      margin: 26px auto 0;
+      padding: 18px 16px 0;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer a { color: var(--twin-sky); text-decoration: none; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      .topbar, .script-card, .submit-bar, .signed-actions, .footer { display: none !important; }
+      body { background: #fff; color: #000; padding: 0; }
+      .card, .signed-box, .signed-content { background: #fff; color: #000; border-color: #cbd5e1; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo-wrap">
+          <img src="twin_logo.png" alt="TWIN PROJECT Logo" onerror="this.style.display='none'">
+        </div>
+        <div class="brand-text">
+          <h1>TWIN PROJECT <span class="brand-badge">עמדת נציג ותיאום פגישות</span></h1>
+          <div class="brand-sub">
+            בהובלת איגור גור • <a href="https://twinprojectupp.netlify.app" target="_blank">twinprojectupp.netlify.app</a> • 052-515-5598
+          </div>
+        </div>
+      </div>
+      <div id="statusPill" class="status-pill">שיחה פתוחה למילוי</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Script -->
+    <section class="card script-card">
+      <div class="card-header">
+        <div class="card-title"><span class="step-num">1</span> מה מקריאים לבעל המקצוע בטלפון (פשוט, חם ובגובה העיניים)</div>
+      </div>
+
+      <div class="script-quote">
+        "היי <strong id="scriptClient">[שם בעל המקצוע]</strong>, מדבר <strong id="scriptRep">[שם הנציג]</strong> מ-<strong>TWIN PROJECT</strong> — המערכת של איגור גור לבעלי מקצוע.<br>
+        אנחנו עוזרים לבעלי מקצוע כמוך להביא לידים איכותיים ולנהל את כל העסק במקום אחד — לידים, לקוחות, הצעות מחיר, יומן ותשלומים — בלי אקסלים, בלי ניירת ובלי פניות שנופלות בין הכיסאות.<br>
+        אפשר לשאול אותך כמה שאלות קצרות כדי לראות מה כבר יש לך היום בעסק ואיך TWIN יכול להביא לך יותר עבודה וסדר?"
+      </div>
+
+      <div class="advantages-grid">
+        <div class="adv-box">
+          <b>הכל במקום אחד</b>
+          לידים, לקוחות, הצעות מחיר, יומן, תשלומים ודוחות — אפליקציה אחת לכל העסק, בלי מערכות מפוזרות.
+        </div>
+        <div class="adv-box">
+          <b>לידים איכותיים באזור שלך</b>
+          לא עוד לידים קרים — פניות אמיתיות בתחום ובאזור שלך, עם מעקב סטטוס לכל אחת.
+        </div>
+        <div class="adv-box">
+          <b>טווינקי עובד בשבילך 24/7</b>
+          עוזר AI שמתשאל כל פנייה, מאבחן ומכין דוח 360° — גם כשאתה על סולם או באמצע עבודה.
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Business & Rep details -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="step-num">2</span> פרטי השיחה והעסק</div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="repName">שם הנציג</label>
+          <input type="text" id="repName" placeholder="למשל: דניאל" oninput="syncScript()">
+        </div>
+        <div class="field">
+          <label for="clientName">שם בעל המקצוע</label>
+          <input type="text" id="clientName" placeholder="למשל: משה לוי" oninput="syncScript()">
+        </div>
+        <div class="field">
+          <label for="businessName">שם העסק</label>
+          <input type="text" id="businessName" placeholder="למשל: לוי שיפוצים ואיטום">
+        </div>
+        <div class="field">
+          <label for="clientPhone">טלפון לחזרה</label>
+          <input type="tel" id="clientPhone" placeholder="050-0000000">
+        </div>
+        <div class="field">
+          <label for="businessField">תחום ואזור</label>
+          <input type="text" id="businessField" placeholder="למשל: אינסטלציה / שיפוצים, מרכז">
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TWIN 7 Features Questionnaire -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="step-num">3</span> שאלון פיצ'רים של TWIN — להקריא ולסמן</div>
+      </div>
+
+      <div class="services-list">
+
+        <!-- 1. Leads -->
+        <div class="service-block">
+          <div class="service-header">
+            <span class="service-name">1. לידים ועבודות חדשות</span>
+            <span class="service-tag">הזרמת פניות</span>
+          </div>
+          <div class="read-prompt"><span>להקריא:</span> "איך אתה מביא היום לקוחות חדשים ועבודות — מפה לאוזן, פרסום, או שאתה מחכה שיתקשרו?"</div>
+
+          <div class="group-label">מצב קיים (בחירה אחת)</div>
+          <div class="chips" data-group="1. מצב לידים קיים" data-mode="single">
+            <button type="button" class="chip-btn single">רק מפה לאוזן</button>
+            <button type="button" class="chip-btn single">פרסום ממומן / אתרים</button>
+            <button type="button" class="chip-btn single">קונה לידים מאתרים</button>
+            <button type="button" class="chip-btn single">אין זרימה קבועה של עבודה</button>
+          </div>
+
+          <div class="group-label">מה בעל המקצוע מבקש? (בחירה מרובה)</div>
+          <div class="chips" data-group="1. לידים ועבודות חדשות" data-mode="multi">
+            <button type="button" class="chip-btn">לידים חמים באזור שלי</button>
+            <button type="button" class="chip-btn">סינון פניות לפי תחום ותקציב</button>
+            <button type="button" class="chip-btn">התראות בזמן אמת על עבודה חדשה</button>
+            <button type="button" class="chip-btn">חבילת לידים קבועה לחודש</button>
+          </div>
+        </div>
+
+        <!-- 2. CRM -->
+        <div class="service-block">
+          <div class="service-header">
+            <span class="service-name">2. ניהול לידים ולקוחות (CRM)</span>
+            <span class="service-tag">סדר ושליטה</span>
+          </div>
+          <div class="read-prompt"><span>להקריא:</span> "איך אתה עוקב היום אחרי לידים ולקוחות — בראש, בוואטסאפ, או באקסל?"</div>
+
+          <div class="group-label">איך מנוהל כיום? (בחירה אחת)</div>
+          <div class="chips" data-group="2. ניהול לקוחות כיום" data-mode="single">
+            <button type="button" class="chip-btn single">בראש / בזיכרון</button>
+            <button type="button" class="chip-btn single">וואטסאפ / פתקים בטלפון</button>
+            <button type="button" class="chip-btn single">אקסל / מחברת</button>
+            <button type="button" class="chip-btn single">מערכת ישנה ולא נוחה</button>
+          </div>
+
+          <div class="group-label">כלי ניהול שהוא צריך</div>
+          <div class="chips" data-group="2. CRM מבוקש" data-mode="multi">
+            <button type="button" class="chip-btn">כרטיס לקוח מסודר עם היסטוריה</button>
+            <button type="button" class="chip-btn">מעקב סטטוס לכל ליד (חדש / בטיפול / נסגר)</button>
+            <button type="button" class="chip-btn">תזכורות לחזרה ללקוחות</button>
+            <button type="button" class="chip-btn">ניהול צוותי שטח ושיוך עבודות</button>
+          </div>
+        </div>
+
+        <!-- 3. Quotes & Agreements -->
+        <div class="service-block">
+          <div class="service-header">
+            <span class="service-name">3. הצעות מחיר והסכמים</span>
+            <span class="service-tag">סגירת עסקאות</span>
+          </div>
+          <div class="read-prompt"><span>להקריא:</span> "איך אתה מכין היום הצעות מחיר והסכמים ללקוחות — וכמה זמן זה לוקח לך?"</div>
+
+          <div class="group-label">איך מכין כיום? (בחירה אחת)</div>
+          <div class="chips" data-group="3. הכנת הצעות מחיר כיום" data-mode="single">
+            <button type="button" class="chip-btn single">רושם בוואטסאפ / בעל פה</button>
+            <button type="button" class="chip-btn single">וורד / PDF ידני שלוקח זמן</button>
+            <button type="button" class="chip-btn single">דף נייר / פנקס</button>
+            <button type="button" class="chip-btn single">מערכת קיימת</button>
+          </div>
+
+          <div class="group-label">מה הוא צריך</div>
+          <div class="chips" data-group="3. הצעות מחיר והסכמים" data-mode="multi">
+            <button type="button" class="chip-btn">הפקת הצעת מחיר מעוצבת תוך דקה</button>
+            <button type="button" class="chip-btn">חתימה דיגיטלית של הלקוח מהטלפון</button>
+            <button type="button" class="chip-btn">תבניות מוכנות לפי סוג עבודה</button>
+            <button type="button" class="chip-btn">שליחה ישירה לוואטסאפ של הלקוח</button>
+          </div>
+        </div>
+
+        <!-- 4. Business Page -->
+        <div class="service-block">
+          <div class="service-header">
+            <span class="service-name">4. עמוד עסקי ונוכחות</span>
+            <span class="service-tag">תדמית ואמון</span>
+          </div>
+          <div class="read-prompt"><span>להקריא:</span> "יש לך היום עמוד עסקי שמציג את העבודות, הלוגו והביקורות שלך?"</div>
+
+          <div class="group-label">מצב נוכחות כיום (בחירה אחת)</div>
+          <div class="chips" data-group="4. מצב נוכחות כיום" data-mode="single">
+            <button type="button" class="chip-btn single">אין עמוד עסקי בכלל</button>
+            <button type="button" class="chip-btn single">רק פייסבוק / אינסטגרם</button>
+            <button type="button" class="chip-btn single">יש אתר ישן</button>
+            <button type="button" class="chip-btn single">יש עמוד פעיל וטוב</button>
+          </div>
+
+          <div class="group-label">מה הוא רוצה להציג</div>
+          <div class="chips" data-group="4. עמוד עסקי ב-TWIN" data-mode="multi">
+            <button type="button" class="chip-btn">גלריית עבודות לפני ואחרי</button>
+            <button type="button" class="chip-btn">לוגו, פרטים ותעודות מקצועיות</button>
+            <button type="button" class="chip-btn">ביקורות והמלצות של לקוחות</button>
+            <button type="button" class="chip-btn">קישור ישיר להזמנת עבודה</button>
+          </div>
+        </div>
+
+        <!-- 5. Calendar -->
+        <div class="service-block">
+          <div class="service-header">
+            <span class="service-name">5. יומן ותיאום פגישות</span>
+            <span class="service-tag">סדר יום</span>
+          </div>
+          <div class="read-prompt"><span>להקריא:</span> "איך אתה מנהל פגישות וסיורי מדידה — ביומן בטלפון או שזה מתפזר לך?"</div>
+
+          <div class="group-label">איך מנהל כיום? (בחירה אחת)</div>
+          <div class="chips" data-group="5. ניהול יומן כיום" data-mode="single">
+            <button type="button" class="chip-btn single">יומן נייר / בראש</button>
+            <button type="button" class="chip-btn single">Google Calendar בסיסי</button>
+            <button type="button" class="chip-btn single">מתפזר בין וואטסאפ לטלפון</button>
+          </div>
+
+          <div class="group-label">מה הוא צריך</div>
+          <div class="chips" data-group="5. יומן ותיאום פגישות" data-mode="multi">
+            <button type="button" class="chip-btn">יומן פגישות וסיורי מדידה מסודר</button>
+            <button type="button" class="chip-btn">תזכורת אוטומטית ללקוח לפני הגעה</button>
+            <button type="button" class="chip-btn">חיבור פגישות מתוך כרטיס הליד</button>
+          </div>
+        </div>
+
+        <!-- 6. Finance & Wallet -->
+        <div class="service-block">
+          <div class="service-header">
+            <span class="service-name">6. כספים, תשלומים וארנק</span>
+            <span class="service-tag">מעקב כסף</span>
+          </div>
+          <div class="read-prompt"><span>להקריא:</span> "איך אתה עוקב אחרי תשלומים, חובות של לקוחות וחשבוניות?"</div>
+
+          <div class="group-label">איך עוקב כיום? (בחירה אחת)</div>
+          <div class="chips" data-group="6. מעקב כספים כיום" data-mode="single">
+            <button type="button" class="chip-btn single">מחברת / אקסל / בדיקות בנק</button>
+            <button type="button" class="chip-btn single">רואה חשבון בלבד בסוף חודש</button>
+            <button type="button" class="chip-btn single">מאבד מעקב על חובות פתוחים</button>
+          </div>
+
+          <div class="group-label">מה הוא צריך</div>
+          <div class="chips" data-group="6. כספים וארנק ב-TWIN" data-mode="multi">
+            <button type="button" class="chip-btn">מעקב תשלומים, מקדמות ויתרות פתוחות</button>
+            <button type="button" class="chip-btn">ארנק דיגיטלי לרכישה וניהול לידים</button>
+            <button type="button" class="chip-btn">דוח הכנסות ורווחיות חודשי בלחיצה</button>
+          </div>
+        </div>
+
+        <!-- 7. Twinky AI -->
+        <div class="service-block">
+          <div class="service-header">
+            <span class="service-name">7. טווינקי — עוזר AI ואוטומציה</span>
+            <span class="service-tag">מענה 24/7</span>
+          </div>
+          <div class="read-prompt"><span>להקריא:</span> "כשנכנסת פנייה בלילה או כשאתה על סולם — יש מי שעונה ללקוח מיד, או שלידים נופלים בין הכיסאות?"</div>
+
+          <div class="group-label">מצב מענה כיום (בחירה אחת)</div>
+          <div class="chips" data-group="7. מענה לפניות כיום" data-mode="single">
+            <button type="button" class="chip-btn single">לא עונה כשאני על סולם / בעבודה</button>
+            <button type="button" class="chip-btn single">חוזר ללקוחות מאוחר בלילה</button>
+            <button type="button" class="chip-btn single">מפסיד עבודות למתחרים שענו מהר</button>
+          </div>
+
+          <div class="group-label">מה טווינקי נותן לו</div>
+          <div class="chips" data-group="7. טווינקי AI" data-mode="multi">
+            <button type="button" class="chip-btn">מענה מיידי אוטומטי 24/7 ללקוחות</button>
+            <button type="button" class="chip-btn">תשאול חכם של הלקוח לפני שאני מדבר איתו</button>
+            <button type="button" class="chip-btn">דוח אבחון 360° מוכן לפני שיחה/מדידה</button>
+            <button type="button" class="chip-btn">תיאום פגישה אוטומטי ליומן</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. Meeting & Sign-off -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="step-num">4</span> תיאום פגישה / הדגמה וסגירת טופס חתום</div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="meetingDate">תאריך מבוקש</label>
+          <input type="date" id="meetingDate">
+        </div>
+        <div class="field">
+          <label for="meetingTime">שעה</label>
+          <input type="time" id="meetingTime" value="11:00">
+        </div>
+        <div class="field">
+          <label for="meetingType">אופן הפגישה</label>
+          <select id="meetingType">
+            <option value="הדגמת מערכת (דמו) בזום/טלפון">הדגמת מערכת (דמו) בזום/טלפון</option>
+            <option value="פגישה פרונטלית">פגישה פרונטלית</option>
+            <option value="שיחת התאמה קצרה">שיחת התאמה קצרה</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="leadTemp">מידת עניין של בעל המקצוע</label>
+          <select id="leadTemp">
+            <option value="חם - רוצה להתקדם">חם - רוצה להתקדם</option>
+            <option value="בינוני - מתעניין ורוצה לשמוע">בינוני - מתעניין ורוצה לשמוע</option>
+            <option value="קר - לבדוק בהמשך">קר - לבדוק בהמשך</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top: 14px;">
+        <label for="notes">הערות מהשיחה (רקע, תחום, תקציב משוער, או דגשים לפגישה עם איגור)</label>
+        <textarea id="notes" rows="3" placeholder="למשל: הבעל מקצוע מאבד פניות כשהוא בשטח, רוצה לראות הדגמה של טווינקי והפקת הצעות מחיר..."></textarea>
+      </div>
+
+      <div class="submit-bar">
+        <span style="color: var(--text-muted); font-size: 0.9rem;">לחיצה תנעל את הטופס ותייצר מסמך סגור וחתום לשליחה</span>
+        <button type="button" class="btn-primary" id="lockBtn" onclick="signAndLockForm()">סגור ושלח טופס חתום</button>
+      </div>
+    </section>
+
+    <!-- Signed Summary -->
+    <section id="signedBox" class="signed-box">
+      <div class="signed-header">
+        <div>
+          <strong style="font-size: 1.15rem; color: var(--emerald-bright);">הטופס נסגר ונחתם בהצלחה</strong>
+          <div id="signedMeta" style="font-size: 0.85rem; color: #cbd5e1;"></div>
+        </div>
+        <span class="signed-badge">חתום ונעול לעריכה</span>
+      </div>
+
+      <div id="signedContent" class="signed-content"></div>
+
+      <div class="signed-actions">
+        <button type="button" class="btn-primary" style="padding: 11px 20px; font-size: 0.95rem;" onclick="sendToWhatsApp()">שלח ישירות לוואטסאפ של איגור</button>
+        <button type="button" class="btn-secondary" onclick="copySummary()">העתק טקסט סיכום</button>
+        <button type="button" class="btn-secondary" onclick="window.print()">הדפס / שמור כ-PDF</button>
+        <button type="button" class="btn-secondary" onclick="resetForm()">פתח שיחה חדשה</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div>© TWIN PROJECT — איגור גור | מערכת לבעלי מקצוע: לידים, CRM, הצעות מחיר, יומן ותשלומים</div>
+    <div>טלפון: <a href="tel:0525155598">052-515-5598</a> | <a href="https://twinprojectupp.netlify.app" target="_blank">twinprojectupp.netlify.app</a></div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.chips').forEach(group => {
+      const mode = group.dataset.mode;
+      group.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          if (mode === 'single') {
+            group.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          } else {
+            btn.classList.toggle('active');
+          }
+        });
+      });
+    });
+
+    function syncScript() {
+      const rep = document.getElementById('repName').value.trim() || '[שם הנציג]';
+      const client = document.getElementById('clientName').value.trim() || '[שם בעל המקצוע]';
+      document.getElementById('scriptRep').textContent = rep;
+      document.getElementById('scriptClient').textContent = client;
+    }
+
+    function collectSelections() {
+      const lines = [];
+      document.querySelectorAll('.chips').forEach(group => {
+        const label = group.dataset.group;
+        const selected = Array.from(group.querySelectorAll('.chip-btn.active')).map(b => b.textContent.trim());
+        if (selected.length > 0) {
+          lines.push(`• ${label}: ${selected.join(', ')}`);
+        }
+      });
+      return lines;
+    }
+
+    function signAndLockForm() {
+      const repName = document.getElementById('repName').value.trim() || 'לא צוין';
+      const clientName = document.getElementById('clientName').value.trim() || 'לא צוין';
+      const businessName = document.getElementById('businessName').value.trim() || 'לא צוין';
+      const clientPhone = document.getElementById('clientPhone').value.trim() || 'לא צוין';
+      const businessField = document.getElementById('businessField').value.trim() || 'לא צוין';
+      const meetingDate = document.getElementById('meetingDate').value || 'טרם נקבע';
+      const meetingTime = document.getElementById('meetingTime').value || '';
+      const meetingType = document.getElementById('meetingType').value;
+      const leadTemp = document.getElementById('leadTemp').value;
+      const notes = document.getElementById('notes').value.trim() || 'ללא הערות נוספות';
+
+      const selections = collectSelections();
+      const now = new Date();
+      const stamp = now.toLocaleString('he-IL');
+      const docId = 'TWIN-' + String(now.getTime()).slice(-6);
+
+      document.querySelectorAll('input, select, textarea, .chip-btn').forEach(el => {
+        el.disabled = true;
+      });
+      document.getElementById('lockBtn').style.display = 'none';
+      const pill = document.getElementById('statusPill');
+      pill.textContent = `חתום וסגור (${docId})`;
+      pill.classList.add('locked');
+
+      const summaryText = [
+        `📋 טופס אפיון ותיאום פגישה סגור וחתום — TWIN PROJECT`,
+        `מזהה פנייה: ${docId} | חותמת זמן: ${stamp}`,
+        `────────────────────────────────────`,
+        `נציג מטפל: ${repName}`,
+        `עסק: ${businessName} (${businessField})`,
+        `בעל המקצוע: ${clientName} | טלפון: ${clientPhone}`,
+        `────────────────────────────────────`,
+        `פיצ'רים וצרכים שנבחרו בשיחה:`,
+        selections.length > 0 ? selections.join('\n') : '• לא סומנו פיצ׳רים ספציפיים',
+        `────────────────────────────────────`,
+        `פגישה מתואמת: ${meetingDate} ${meetingTime ? 'בשעה ' + meetingTime : ''} (${meetingType})`,
+        `רמת עניין: ${leadTemp}`,
+        `הערות מהשיחה: ${notes}`,
+        `────────────────────────────────────`,
+        `חתימה דיגיטלית: אושר וננעל ע"י הנציג ${repName} | twinprojectupp.netlify.app`
+      ].join('\n');
+
+      document.getElementById('signedMeta').textContent = `מזהה: ${docId} | נחתם בתאריך ${stamp}`;
+      document.getElementById('signedContent').textContent = summaryText;
+      const box = document.getElementById('signedBox');
+      box.classList.add('visible');
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function sendToWhatsApp() {
+      const text = document.getElementById('signedContent').textContent;
+      const url = 'https://wa.me/972525155598?text=' + encodeURIComponent(text);
+      window.open(url, '_blank');
+    }
+
+    function copySummary() {
+      const text = document.getElementById('signedContent').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('הסיכום החתום הועתק בהצלחה!');
+      });
+    }
+
+    function resetForm() {
+      document.querySelectorAll('input, select, textarea, .chip-btn').forEach(el => {
+        el.disabled = false;
+        if (el.tagName === 'INPUT' && el.type !== 'time') el.value = '';
+        if (el.tagName === 'TEXTAREA') el.value = '';
+        el.classList.remove('active');
+      });
+      document.getElementById('meetingTime').value = '11:00';
+      document.getElementById('lockBtn').style.display = 'inline-block';
+      document.getElementById('signedBox').classList.remove('visible');
+      const pill = document.getElementById('statusPill');
+      pill.textContent = 'שיחה פתוחה למילוי';
+      pill.classList.remove('locked');
+      syncScript();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
